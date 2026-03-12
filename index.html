@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>내일 데이트 할래요? 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: linear-gradient(
+          135deg,
+          #ffeef8 0%,
+          #ffe0f0 30%,
+          #ffd4e8 60%,
+          #ffc8e0 100%
+        );
+        --yes-bg: linear-gradient(135deg, #ff9ebb 0%, #ff7eb3 100%);
+        --no-bg: linear-gradient(135deg, #b8d4e8 0%, #a0c4e0 100%);
+        --shadow: 0 8px 32px rgba(255, 105, 135, 0.25);
+        --text: #4a3c4a;
+      }
+
+      html,
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow: hidden;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        font-family: "Gowun Batang", serif;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        color: var(--text);
+        position: relative;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(255, 182, 193, 0.4) 0%,
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(255, 218, 224, 0.4) 0%,
+            transparent 40%
+          );
+        pointer-events: none;
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        width: 100%;
+        max-width: 360px;
+      }
+
+      .heart-float {
+        font-size: 2rem;
+        opacity: 0.6;
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .heart-float:nth-child(2) {
+        animation-delay: 0.5s;
+      }
+      .heart-float:nth-child(3) {
+        animation-delay: 1s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 16px 0 8px;
+        line-height: 1.4;
+        color: #5c4a5c;
+      }
+
+      .sub {
+        font-size: 0.95rem;
+        opacity: 0.9;
+        margin-bottom: 32px;
+      }
+
+      .buttons-wrap {
+        position: relative;
+        min-height: 620px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px 0;
+      }
+
+      .btn {
+        font-family: "Gowun Batang", serif;
+        font-size: 1rem;
+        font-weight: 700;
+        padding: 18px 48px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        position: relative;
+      }
+
+      .btn:active {
+        transform: scale(0.96);
+      }
+
+      .btn-yes {
+        background: var(--yes-bg);
+        color: #fff;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-yes:hover {
+        transform: scale(1.05);
+        box-shadow: 0 12px 40px rgba(255, 105, 135, 0.35);
+      }
+
+      .btn-no {
+        background: var(--no-bg);
+        color: #4a6a7a;
+        position: absolute;
+        transition:
+          left 0.25s ease-out,
+          top 0.25s ease-out;
+      }
+
+      .result {
+        display: none;
+        margin-top: 24px;
+        padding: 24px;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        animation: popIn 0.5s ease;
+      }
+
+      .result.show {
+        display: block;
+      }
+
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9) translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .result h2 {
+        font-size: 1.35rem;
+        color: #5c4a5c;
+        margin-bottom: 8px;
+      }
+
+      .result p {
+        font-size: 1rem;
+        line-height: 1.6;
+        opacity: 0.95;
+      }
+
+      .result .hearts {
+        font-size: 2.5rem;
+        margin-top: 12px;
+        letter-spacing: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="heart-float">💕</div>
+      <h1>승미양, 내일 퇴근하고<br />데이트 할래요?</h1>
+      <p class="sub">선택해 주세요 ☺️</p>
+
+      <div class="buttons-wrap">
+        <button type="button" class="btn btn-yes" id="btnYes">
+          네, 좋아요! 💖
+        </button>
+        <button type="button" class="btn btn-no" id="btnNo">아니요</button>
+      </div>
+
+      <div class="result" id="result">
+        <h2>기대할게요! 💕</h2>
+        <p>내일 맛있는 거 먹고 재밌게 놀아요. 기다릴게요!</p>
+        <div class="hearts">💖💖💖</div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const wrap = document.querySelector(".buttons-wrap");
+        const btnNo = document.getElementById("btnNo");
+        const btnYes = document.getElementById("btnYes");
+        const result = document.getElementById("result");
+
+        if (!wrap || !btnNo || !btnYes) return;
+
+        const padding = 20;
+        let noMoved = 0;
+
+        var noButtonTexts = [
+          "아니요",
+          "싫어요",
+          "안 할래요",
+          "진짜 아니요? 😢",
+          "에이 설마~",
+          "제발... 🙏",
+          "한 번만요~ 💕",
+          "좋아요 누르면 안 될까요? 💕",
+          "나 심장 아파요 😭",
+          "다시 생각해봐요!",
+          "부탁이에요~ 🙏",
+          "내일 맛있는 거 사줄게요! 🍽️",
+          "안 되면 울 거예요 😿",
+          "제발 좋아요 눌러주세요!",
+          "기다리고 있을게요 💖",
+        ];
+
+        function getWrapRect() {
+          return wrap.getBoundingClientRect();
+        }
+
+        function randomPosition() {
+          const rect = getWrapRect();
+          const btnRect = btnNo.getBoundingClientRect();
+          const maxX = rect.width - btnRect.width - padding * 2;
+          const maxY = rect.height - btnRect.height - padding * 2;
+
+          const x = Math.max(padding, Math.min(maxX, Math.random() * maxX));
+          const y = Math.max(padding, Math.min(maxY, Math.random() * maxY));
+
+          return { x, y };
+        }
+
+        function moveNo() {
+          noMoved++;
+          const { x, y } = randomPosition();
+          btnNo.style.left = x + "px";
+          btnNo.style.top = y + "px";
+
+          var idx = Math.min(noMoved - 1, noButtonTexts.length - 1);
+          btnNo.textContent = noButtonTexts[idx];
+        }
+
+        function initNoPosition() {
+          const rect = getWrapRect();
+          const btnRect = btnNo.getBoundingClientRect();
+          const centerX = (rect.width - btnRect.width) / 2 + 80;
+          const centerY = (rect.height - btnRect.height) / 2;
+          btnNo.style.left = centerX + "px";
+          btnNo.style.top = centerY + "px";
+        }
+
+        initNoPosition();
+
+        btnNo.addEventListener(
+          "touchstart",
+          function (e) {
+            e.preventDefault();
+            moveNo();
+          },
+          { passive: false },
+        );
+
+        btnNo.addEventListener(
+          "touchend",
+          function (e) {
+            e.preventDefault();
+          },
+          { passive: false },
+        );
+
+        btnNo.addEventListener("mouseenter", function () {
+          moveNo();
+        });
+
+        btnNo.addEventListener("click", function (e) {
+          e.preventDefault();
+          moveNo();
+        });
+
+        btnYes.addEventListener("click", function () {
+          document.querySelector(".buttons-wrap").style.display = "none";
+          result.classList.add("show");
+        });
+
+        btnYes.addEventListener("touchend", function (e) {
+          e.preventDefault();
+          document.querySelector(".buttons-wrap").style.display = "none";
+          result.classList.add("show");
+        });
+
+        window.addEventListener("resize", function () {
+          initNoPosition();
+        });
+      })();
+    </script>
+  </body>
+</html>
